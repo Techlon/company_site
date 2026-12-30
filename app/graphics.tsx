@@ -16,6 +16,35 @@ function Frame({ children }: { children: React.ReactNode }) {
   );
 }
 
+const REPORT_STEPS = [
+  { y: 22, width: 104 },
+  { y: 48, width: 84 },
+  { y: 74, width: 96 },
+  { y: 100, width: 72 },
+];
+
+export function RuleAlignChart() {
+  // A report: ordered steps on the left, each traced to a law on the right.
+  return (
+    <Frame>
+      {REPORT_STEPS.map(({ y, width }, i) => (
+        <g key={y}>
+          <circle cx="60" cy={y} r="8" fill="var(--accent)" />
+          <text x="60" y={y + 3.5} textAnchor="middle" fontFamily={MONO} fontSize="10" fill="var(--background)">
+            {i + 1}
+          </text>
+          <rect x="78" y={y - 4} width={width} height="8" rx="2" fill="var(--accent)" opacity="0.25" />
+          <line x1={78 + width + 6} y1={y} x2="236" y2={y} stroke="var(--muted)" strokeWidth="1" strokeDasharray="4 4" opacity="0.6" />
+          <rect x="242" y={y - 9} width="18" height="18" rx="3" fill="none" stroke="var(--foreground)" strokeWidth="1.5" />
+          <text x="251" y={y + 4} textAnchor="middle" fontFamily={MONO} fontSize="11" fill="var(--foreground)">
+            §
+          </text>
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
 export function CannibalizationChart() {
   // Stacked product mix before/after a launch; the new product (solid) absorbs
   // share from the base product (bottom segment shrinks).

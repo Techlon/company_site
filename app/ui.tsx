@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MobileNav } from "./mobile-nav";
 
 export const CONTACT_EMAIL = "hello@techlon.io";
 
@@ -79,7 +80,7 @@ export function SiteHeader() {
           </span>
           <span className="sr-only">Techlon home</span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-6 text-sm md:flex">
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -90,12 +91,15 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a
-          href={BOOKING_URL}
-          className="rounded bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80"
-        >
-          Book a call
-        </a>
+        <div className="flex items-center gap-2">
+          <a
+            href={BOOKING_URL}
+            className="rounded bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-80"
+          >
+            Book a call
+          </a>
+          <MobileNav items={NAV} />
+        </div>
       </div>
     </header>
   );

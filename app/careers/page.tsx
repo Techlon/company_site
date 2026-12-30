@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../site";
 import { CONTACT_EMAIL, SectionLabel, SiteFooter, SiteHeader } from "../ui";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Careers — Techlon",
   description:
     "Join Techlon. A small product engineering team building software and AI products for startups and small companies.",
-};
+  path: "/careers",
+});
 
 const VALUES = [
   {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
@@ -5,7 +6,6 @@ import {
   BOOKING_URL,
   CONTACT_EMAIL,
   HAS_BOOKING,
-  SPRINT_BOOKING_URL,
   SectionLabel,
   SiteFooter,
   SiteHeader,
@@ -16,11 +16,19 @@ import {
   CnnChart,
   FraudChart,
   RocCurveChart,
+  RuleAlignChart,
 } from "./graphics";
+import { DiscoverySprint } from "./discovery-sprint";
+import { SITE_URL, pageMetadata } from "./site";
 
-const SPRINT_LIST_PRICE = "$2,000";
-const SPRINT_PRICE = "$500";
-const SPRINT_OFFER_END = "October 31, 2026";
+const DESCRIPTION =
+  "Techlon is a product engineering team for startups and small companies. We take an idea, a rough spec, or a stalled project and turn it into something real, shipped, and running in production.";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Techlon — Software & AI products, end to end",
+  description: DESCRIPTION,
+  path: "/",
+});
 
 const TEAM = [
   {
@@ -28,9 +36,9 @@ const TEAM = [
     role: "Founder",
     photo: "/team/oluwagbemi.jpg",
     bio: [
-      "Oluwagbemi Lesi is a product developer, data scientist and AI/ML model builder specializing in predictive modeling, deep learning, and NLP.",
-      "Holding an MBA in Business Analytics from Case Western Reserve University enables him to pair rigorous technical execution with sharp model validation instincts, built on seven years across financial services, real estate, and FinTech regulation.",
-      "Recent work includes an LSTM forecasting model that cut test error by 41% and an ensemble NLP fraud-detection system (SBERT, RoBERTa, XGBoost) with an LLM auditor stage. Fluent across PyTorch, TensorFlow, AWS, and Spark, with a legal foundation in FinTech compliance and model risk governance.",
+      "Oluwagbemi Lesi is a product developer, data scientist and AI/ML model builder with over a decade shipping websites and apps. He specializes in predictive modeling, deep learning, and NLP.",
+      "He holds an MBA in Business Analytics from Case Western Reserve University and pairs rigorous technical execution with sharp model validation instincts, built over seven years across financial services, real estate, and FinTech regulation.",
+      "Recent work includes an LSTM forecasting model that cut test error by 41% and an ensemble NLP fraud-detection system (SBERT, RoBERTa, XGBoost) with an LLM auditor stage. He is fluent in PyTorch, TensorFlow, AWS, and Spark, and has a legal foundation in FinTech compliance and model risk governance.",
     ],
   },
   {
@@ -71,7 +79,7 @@ const CAPABILITIES = [
 const PRINCIPLES = [
   {
     title: "We scope before we quote.",
-    body: "Fixed prices on vague requirements are how projects get 40% built and abandoned. We do paid discovery first, then quote against something real.",
+    body: "Fixed prices on vague requirements are how projects get 40% built and abandoned. We do discovery first, then quote against something real.",
   },
   {
     title: "You see working software every week.",
@@ -84,6 +92,14 @@ const PRINCIPLES = [
   {
     title: "The bill is never a surprise.",
     body: "Fixed-price sprints and a running total you can check any time. If something threatens the budget, you hear it from us first — before it costs you anything.",
+  },
+];
+
+const RULEALIGN_LINKS = [
+  { label: "Visit rulealign.com", href: "https://rulealign.com" },
+  {
+    label: "Get it on the App Store",
+    href: "https://apps.apple.com/us/app/rulealign/id6844859565",
   },
 ];
 
@@ -136,7 +152,7 @@ const FAQS = [
   },
   {
     q: "Techlon is new. Why should we take the risk?",
-    a: "Fair question. Two answers: the projects above are our own work with the real numbers attached — including one where the honest result was that the change didn't help. And we scope in two-week paid increments, so you're never exposed for more than one sprint — if it isn't working, you stop, and you keep the build plan.",
+    a: "Fair question. Three answers. You can try something we've shipped: RuleAlign, our own product, is live on the web and the App Store. The other projects above are our own work too, with the real numbers attached — including one where the honest result was that the change didn't help. And we scope in two-week increments, so you're never exposed for more than one sprint — if it isn't working, you stop, and you keep the build plan.",
   },
   {
     q: "How fast can you start?",
@@ -144,9 +160,52 @@ const FAQS = [
   },
 ];
 
+const JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "Techlon",
+      url: SITE_URL,
+      logo: `${SITE_URL}/brand/techlon-mark-light-1024.png`,
+      description: DESCRIPTION,
+      email: CONTACT_EMAIL,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Cleveland",
+        addressRegion: "OH",
+        addressCountry: "US",
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      name: "Techlon",
+      url: SITE_URL,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE_URL}/#questions`,
+      mainEntity: FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.q,
+        acceptedAnswer: { "@type": "Answer", text: faq.a },
+      })),
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(JSON_LD).replace(/</g, "\\u003c"),
+        }}
+      />
       <SiteHeader />
 
       <main className="flex-1">
@@ -222,48 +281,7 @@ export default function Home() {
         </section>
 
         {/* 4. Discovery sprint — dark band */}
-        <section className="bg-panel text-panel-fg">
-          <div className="mx-auto max-w-5xl px-6 py-24">
-            <p className="mb-10 font-mono text-sm uppercase tracking-widest text-panel-muted">
-              <span className="text-accent">03</span> — Discovery sprint
-            </p>
-            <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">
-              Not sure what you need built yet? Start here.
-            </h2>
-            <div className="mt-8 max-w-2xl space-y-5 leading-relaxed text-panel-muted">
-              <p>
-                Two weeks, fixed price. We dig into the problem, map the
-                technical approach, and hand you a complete build plan:
-                architecture, scope, timeline, and a fixed quote for the full
-                project.
-              </p>
-              <p>
-                You keep the plan whether or not you build with us. If you do
-                continue, the sprint fee comes off the project cost.
-              </p>
-              <p>
-                A discovery sprint is normally {SPRINT_LIST_PRICE}. Through{" "}
-                {SPRINT_OFFER_END} we are running it at 75% off. It&apos;s the
-                cheapest way to find out whether your project is a three-month
-                project or a nine-month one, before you commit to either.
-              </p>
-            </div>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
-              <a
-                href={SPRINT_BOOKING_URL}
-                className="rounded bg-accent px-6 py-3 font-medium text-white transition-opacity hover:opacity-85"
-              >
-                Book a discovery sprint · {SPRINT_PRICE}
-              </a>
-              <p className="font-mono text-sm text-panel-muted">
-                <span className="line-through">{SPRINT_LIST_PRICE}</span>{" "}
-                <span className="ml-1 rounded border border-panel-muted/40 px-2 py-1 text-xs uppercase tracking-widest">
-                  75% off · through {SPRINT_OFFER_END}
-                </span>
-              </p>
-            </div>
-          </div>
-        </section>
+        <DiscoverySprint />
 
         {/* 5. What we've built */}
         <section id="work" className="border-t border-line">
@@ -273,6 +291,38 @@ export default function Home() {
               Things we&apos;ve made
             </p>
             <div className="grid gap-8 md:grid-cols-2">
+              {/* RuleAlign leads: it's live, so visitors can go and use it. */}
+              <div className="overflow-hidden rounded-lg border border-line md:col-span-2 md:grid md:grid-cols-2">
+                <div className="flex items-center border-b border-line bg-white/50 p-4 md:border-b-0 md:border-r">
+                  <RuleAlignChart />
+                </div>
+                <div className="p-6 md:p-8">
+                  <p className="font-mono text-xs uppercase tracking-widest text-muted">
+                    2026 · <span className="text-accent">Live on web and iPhone</span>
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                    RuleAlign
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    Our own product, built and shipped end to end. Answer plain
+                    questions about your app and get a dated report on which US
+                    laws may apply, with steps to build and every step traced
+                    to a law. It covers more than 120 federal and state laws,
+                    starting with health apps.
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                    {RULEALIGN_LINKS.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className="font-medium underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent"
+                      >
+                        {link.label} →
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </div>
               {PROJECTS.map((project, i) => {
                 const Chart = project.chart;
                 return (
@@ -311,10 +361,9 @@ export default function Home() {
               The people who&apos;ll be building it
             </p>
             <p className="max-w-2xl leading-relaxed text-muted">
-              We started Techlon because we realized many startups, small and
-              mid-size companies were struggling to build the products,
-              services their customers needed — so we stepped in to close that
-              gap.
+              We started Techlon because we saw startups and small and
+              mid-size companies struggling to build the products and services
+              their customers needed, so we stepped in to close that gap.
             </p>
             <div className="mt-10 grid gap-8 sm:grid-cols-2">
               {/* A member goes public only once their details are real and
