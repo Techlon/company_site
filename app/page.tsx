@@ -16,7 +16,6 @@ import {
   CnnChart,
   FraudChart,
   RocCurveChart,
-  RuleAlignChart,
 } from "./graphics";
 import { DiscoverySprint } from "./discovery-sprint";
 import { SITE_URL, pageMetadata } from "./site";
@@ -55,24 +54,24 @@ const TEAM = [
 
 const CAPABILITIES = [
   {
-    n: "01",
     title: "Product Development",
     body: "We start before the code. Scoping, user flows, architecture decisions, and a build plan that survives contact with reality. If you know the problem but not the shape of the solution yet, this is where we begin.",
   },
   {
-    n: "02",
     title: "Web & App Development",
     body: "Production web applications and mobile apps. Modern stack, tested, documented, and handed over in a state your own engineers can pick up. No black boxes.",
   },
   {
-    n: "03",
     title: "Data Science",
     body: "Getting answers out of data you already have. Pipelines, analysis, forecasting, dashboards your team will actually open. We start with the decision you're trying to make and work backwards.",
   },
   {
-    n: "04",
     title: "AI & Model Building",
     body: "Custom models, LLM applications, RAG systems, and evaluation to prove they work. We build AI that ships to real users — not demos that fall apart the first week under load.",
+  },
+  {
+    title: "Digital & Social Media Marketing",
+    body: "Getting what you've built in front of the people it's for. Strategy, content, social media, and paid campaigns, measured by the sign-ups and sales they bring in, not by likes.",
   },
 ];
 
@@ -243,13 +242,12 @@ export default function Home() {
           <div className="mx-auto max-w-5xl px-6 py-24">
             <SectionLabel n="01">Capabilities</SectionLabel>
             <p className="mb-14 max-w-2xl text-2xl font-medium tracking-tight md:text-3xl">
-              Four things we do. Most projects use more than one.
+              Five things we do. Most projects use more than one.
             </p>
             <div className="grid gap-x-12 gap-y-14 md:grid-cols-2">
               {CAPABILITIES.map((cap) => (
-                <div key={cap.n}>
-                  <p className="font-mono text-sm text-accent">{cap.n}</p>
-                  <h3 className="mt-2 text-xl font-semibold tracking-tight">
+                <div key={cap.title}>
+                  <h3 className="text-xl font-semibold tracking-tight">
                     {cap.title}
                   </h3>
                   <p className="mt-3 leading-relaxed text-muted">{cap.body}</p>
@@ -293,10 +291,16 @@ export default function Home() {
             <div className="grid gap-8 md:grid-cols-2">
               {/* RuleAlign leads: it's live, so visitors can go and use it. */}
               <div className="overflow-hidden rounded-lg border border-line md:col-span-2 md:grid md:grid-cols-2">
-                <div className="flex items-center border-b border-line bg-white/50 p-4 md:border-b-0 md:border-r">
-                  <RuleAlignChart />
+                <div className="flex items-end justify-center border-b border-line bg-white/50 px-6 pt-8 md:border-b-0 md:border-r">
+                  <Image
+                    src="/work/rulealign.webp"
+                    alt="The RuleAlign iPhone app, asking: Which US laws may potentially apply to your app?"
+                    width={816}
+                    height={1097}
+                    className="w-full max-w-68"
+                  />
                 </div>
-                <div className="p-6 md:p-8">
+                <div className="p-6 md:self-center md:p-8">
                   <p className="font-mono text-xs uppercase tracking-widest text-muted">
                     2026 · <span className="text-accent">Live on web and iPhone</span>
                   </p>
@@ -304,11 +308,14 @@ export default function Home() {
                     RuleAlign
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
-                    Our own product, built and shipped end to end. Answer plain
-                    questions about your app and get a dated report on which US
-                    laws may apply, with steps to build and every step traced
-                    to a law. It covers more than 120 federal and state laws,
-                    starting with health apps.
+                    <span className="font-medium text-foreground">
+                      We took RuleAlign from idea to App Store ourselves, the
+                      same way we&apos;d build yours.
+                    </span>{" "}
+                    Answer plain questions about your app and get a dated report
+                    on which US laws may apply, with steps to build and every
+                    step traced to a law. It covers more than 120 federal and
+                    state laws, starting with health apps.
                   </p>
                   <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
                     {RULEALIGN_LINKS.map((link) => (
