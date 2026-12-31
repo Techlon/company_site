@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { MobileNav } from "./mobile-nav";
 
-export const CONTACT_EMAIL = "hello@techlon.io";
+export const CONTACT_EMAIL = "bemi@techlon.io";
 
 /**
  * Cal.com booking links. Slugs must match the event-type URLs on the account —
